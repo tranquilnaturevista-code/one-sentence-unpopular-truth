@@ -25,6 +25,10 @@ def main() -> None:
         written = f.read()
     assert written == LINE, f"entry mismatch: {len(written)} chars, expected 105"
     assert len(written) == 105
+    # Exactly one sentence: a single sentence-ending mark, at the very end,
+    # and no line break — the entry must be one sentence, not two.
+    assert written.count(".") == 1 and written.endswith("."), "entry must be exactly one sentence"
+    assert "\n" not in written, "entry must be a single line"
     print(f"Wrote {len(LINE)} characters to {path}")
 
 
